@@ -1,0 +1,45 @@
+{
+  "ourworldindata.org": {
+    "status": "approved_for_testing",
+    "path_prefixes": ["/"],
+    "excluded_prefixes": ["/grapher/"],
+    "min_delay_seconds": 2,
+    "terms_url": "https://ourworldindata.org/faqs",
+    "license": "Our World in Data, CC BY",
+    "reviewed_on": "2027-01-01",
+    "notes": "FAQ: writing may be republished without permission, unedited and credited. Grapher software is not freely licensed. robots.txt has no rules."
+  },
+  "en.wikipedia.org": {
+    "status": "approved_for_testing",
+    "path_prefixes": ["/wiki/"],
+    "excluded_prefixes": ["/wiki/Special:"],
+    "min_delay_seconds": 2,
+    "requires_contact": true,
+    "terms_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+    "license": "Wikipedia contributors, CC BY-SA 4.0",
+    "reviewed_on": "2027-01-01",
+    "notes": "robots.txt allows articles. The User-Agent policy requires an identifiable agent with contact information."
+  },
+  "arxiv.org": {
+    "status": "approved_for_testing",
+    "path_prefixes": ["/abs/"],
+    "excluded_prefixes": [],
+    "min_delay_seconds": 15,
+    "terms_url": "https://info.arxiv.org/help/robots.html",
+    "license": "arXiv metadata, CC0",
+    "reviewed_on": "2027-01-01",
+    "notes": "Abstract pages only. robots.txt allows /abs with a 15 second crawl delay. Indiscriminate automated downloading is not permitted."
+  },
+  "www.pewresearch.org": {
+    "status": "denied",
+    "terms_url": "https://www.pewresearch.org/about/terms-and-conditions/",
+    "reviewed_on": "2027-01-01",
+    "notes": "Terms prohibit unauthorized spidering, scraping or harvesting, although robots.txt allows the fact sheet paths."
+  },
+  "journals.sagepub.com": {
+    "status": "denied",
+    "terms_url": "https://journals.sagepub.com/page/policies/text-and-data-mining",
+    "reviewed_on": "2027-01-01",
+    "notes": "Data mining policy returned HTTP 403, so it has not been reviewed. robots.txt blocks several AI bots."
+  }
+}

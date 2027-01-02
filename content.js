@@ -1,6 +1,8 @@
 let activeLink = null;
 let hideTimer = null;
 
+const MAX_CONTEXT_LENGTH = 1000;
+
 const ICONS = {
   peek: "M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M6 12c1.500-2.700 3.500-4 6-4s4.500 1.300 6 4c-1.500 2.700-3.500 4-6 4s-4.500-1.300-6-4zM10.500 12a1.500 1.500 0 1 0 3 0a1.500 1.500 0 1 0-3 0",
   close: "M6 6l12 12M18 6L6 18",
@@ -108,14 +110,6 @@ function isLinkValid(link) {
     return false;
   }
 
-  if (
-    link.hasAttribute("download") ||
-    link.matches(".excluded, [data-no-popup]") ||
-    link.getAttribute("aria-disabled") === "true"
-  ) {
-    return false;
-  }
-
   return true;
 }
 
@@ -196,37 +190,39 @@ function createLoader() {
   return createElement("div", "pl-loader", "Loading");
 }
 
+// The paragraph around the link, and nothing else from the page
+function getLinkContext(link) {
+  const paragraph = link.closest("p");
+  return (paragraph?.innerText || "").trim().slice(0, MAX_CONTEXT_LENGTH);
+}
+
+async function getSummary(link) {
+  const response = await chrome.runtime.sendMessage({
+    action: "GET_SUMMARY",
+    url: link.href,
+    context: getLinkContext(link),
+  });
+
+  if (!response?.success) {
+    throw new Error(response?.error || "No response from PeekLink");
+  }
+
+  return response.data;
+}
+
 async function handlePeekLinkClick(link, container) {
   container.replaceChildren(createLoader());
 
-  //Sample Text
-  const brief = {
-    title: "Global Report",
-    context: "The report examines increasing investment, highlightings growth",
-  };
-
-  displayPeek(container, brief, link);
-}
-
-async function getLinkContext(data) {
-  const pythonUrl = "http://localhost:5000/explain";
   try {
-    const response = await fetch(pythonUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-    if (!response) throw new Error("Failed to get context");
-    const articleData = await response.json();
-    return articleData;
+    const brief = await getSummary(link);
+    displayPeek(container, brief, link);
   } catch (error) {
-    return error;
+    console.error("PeekLink summary failed", error);
+    displayError(container, link, error.message);
   }
 }
 
-function displayPeek(container, brief, link) {
+function createFooter(link) {
   const url = new URL(link.href);
 
   const footer = createElement("div", "pl-footer");
@@ -241,12 +237,37 @@ function displayPeek(container, brief, link) {
   readMore.rel = "noopener noreferrer";
   readMore.append(createIcon(ICONS.external));
   footer.append(source, readMore);
+  return footer;
+}
 
+function displayPeek(container, brief, link) {
   container.replaceChildren(
-    createElement("h2", "pl-title", brief.title),
+    createElement("h2", "pl-title", brief.title || link.textContent.trim()),
     createElement("div", "pl-label", "Quick context"),
-    createElement("p", "pl-summary", brief.context),
-    footer,
+    createElement("p", "pl-summary", brief.summary || "No summary available."),
+  );
+
+  if (brief.relevance) {
+    container.append(
+      createElement("div", "pl-label", "Why it's linked here"),
+      createElement("p", "pl-summary", brief.relevance),
+    );
+  }
+
+  container.append(
+    createElement(
+      "p",
+      "pl-note",
+      `AI-generated from ${brief.license}. It can make mistakes.`,
+    ),
+    createFooter(link),
+  );
+}
+
+function displayError(container, link, reason) {
+  container.replaceChildren(
+    createElement("p", "pl-summary", `Couldn't get a summary: ${reason}`),
+    createFooter(link),
   );
 }
 

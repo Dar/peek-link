@@ -115,6 +115,12 @@
   margin-top: 8px;
 }
 
+#pl-popup .pl-note {
+  margin-top: 10px;
+  color: #63636b;
+  font-size: 12px;
+}
+
 #pl-popup .pl-footer {
   display: flex;
   align-items: center;

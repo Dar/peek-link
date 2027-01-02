@@ -1,5 +1,5 @@
 # PeekLink
-### Video Demo:  <https://www.youtube.com/watch?v=FAKE_VIDEO_ID>
+### Video Demo:  [Youtube](https://youtu.be/12Od0D8ND1U)
 ### Description:
 I've built PeekLink, a Chrome extension that saves reading time when researching long articles.
 The idea is that when there's an embedded link in an article pointing to another external or internal url - that PeekLink would get that url and parse the article contents and provide a summarized version so a reader has context of what that link's article contains without a reader having to go back & forth, having to read another long article.
@@ -55,7 +55,7 @@ The summary is AI-generated and can contain mistakes. The article text and the p
 
 ## Running it
 
-*Refer to the [video URL](https://www.youtube.com/watch?v=FAKE_VIDEO_ID) for a live demo.*
+*Refer to the [video URL](https://youtu.be/12Od0D8ND1U) for a live demo.*
 
 1. In `server/`, create a virtual environment and install the packages:
 

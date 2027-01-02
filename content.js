@@ -13,9 +13,6 @@ const ICONS = {
 function initializeExtension() {
   document.addEventListener("pointerover", handlePointOver);
   document.addEventListener("pointerout", handlePointOut);
-  // document.addEventListener("click", closePopUp);
-  // document.addEventListener("scroll", repositionUI);
-  // document.addEventListener("resize", resizeWindow);
 }
 
 function getPopup() {
@@ -26,7 +23,6 @@ function isCardOpen() {
   return Boolean(getPopup()?.querySelector(".pl-card"));
 }
 
-// The link and its popup count as one hover area
 function isInHoverArea(node) {
   if (!(node instanceof Node)) return false;
 
@@ -118,7 +114,6 @@ function createPeekLinkButton(link) {
 
   const popup = document.createElement("div");
   popup.id = "pl-popup";
-  // keep clicks in the popup away from the page's own handlers
   popup.addEventListener("click", (event) => event.stopPropagation());
 
   const button = createElement("button", "pl-button");
@@ -190,7 +185,6 @@ function createLoader() {
   return createElement("div", "pl-loader", "Loading");
 }
 
-// The paragraph around the link, and nothing else from the page
 function getLinkContext(link) {
   const paragraph = link.closest("p");
   return (paragraph?.innerText || "").trim().slice(0, MAX_CONTEXT_LENGTH);

@@ -1,8 +1,3 @@
-/*
- * PeekLink popup
- * Selectors start with the ID so the host page's styles don't override them.
- */
-
 #pl-popup {
   all: initial;
   position: absolute;
